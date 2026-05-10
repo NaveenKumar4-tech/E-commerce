@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin</title>
+    <link rel="stylesheet" href="{% static "css/admin.css" %}" />
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="box box1 active back">
+                <span class="bar"></span>    
+                <b> Dashboard</b>
+            </div>
+            <div class="box box2">
+                <span class="bar"></span>    
+                <b> Customers</b> 
+            </div>
+
+ {% comment %} -------box3 is removed ------- {% endcomment %}
+
+            <div class="box box4">
+                <span class="bar"></span>    
+                <b> Orders</b>
+             </div>
+            <div class="box box5">
+                <span class="bar"></span>    
+                <b> Messages</b>
+             </div>
+            <div class="box box6">
+                <span class="bar"></span>    
+                <b> Product </b>
+             </div>
+
+            <a class="logout" href="/admin_logout">Logout </a>
+        </div>
+
+        <main class="content">
+            {% comment %} ----------Dashboard -------------- {% endcomment %}
+            <div class="con content1">
+                <h1 class="title">Dashboard</h1>
+            <div class="dash-box">
+
+                 <div class="dash">
+                    <b>Total Sales</b>
+                    <h1> &#8377 {{total_sales}} </h1>
+                 </div>
+
+                <div class="dash">
+                    <b> Total Income </b>
+                    <h1> &#8377 {{total_income}} </h1>
+                </div>
+
+                <div class="dash"><b> Total Expenses </b>
+                    <h1> &#8377 {{total_exp}} </h1>
+                </div>
+                <div class="dash">
+                    <b> Total Orders</b>
+                    <h1>{{total_order.total}} </h1>
+                </div>
+                <div class="dash"> <b>Orders Pending</b>
+                    <h1> {{total_order.total}} </h1>
+                </div>
+                <div class="dash"> <b>Total Customers</b> 
+                    <h1> {{total_user.total}} </h1>
+                </div>
+                <div class="dash"> <b> Cities </b> 
+                    <h1> {{city.total}} </h1>
+                </div>
+
+                <div class="dash"><b>Total Products </b>
+                    <h1> {{total_product.total}} </h1>
+                </div>
+
+                <div class="dash"><b>Low stock </b>
+                    <h1> {{low_stock}} </h1>
+                </div>
+            </div>
+            </div>
+            <div class="con content2">
+                <h2>Customer Names</h2>
+        <ul>
+               {% for item in users %}
+            <li><h3>{{ item.username }}</h3></li>
+    {% empty %}
+        <h2>No users found</h2>
+    {% endfor %}
+        </ul>
+
+        </div>
+ {% comment %} -------content3 is removed ------- {% endcomment %}
+
+
+            <div class="con content4">
+                <h3> Order Details </h3>
+                <table class="order-table">
+        <tr>
+            <th>Id</th>
+            <th>Customer Name</th>
+            <th> Order </th>
+            <th> order-Date</th>
+            <th> Amount </th>
+        </tr>
+     
+    {% for o in order %}
+    <tr>
+        <td>{{ o.id }}</td>
+        <td>{{ o.customer.username }}</td>
+
+        <td>
+            {% for item in o.orderitem_set.all %}
+                {{ item.product.name }}<br>
+            {% endfor %}
+        </td>
+
+        <td>{{ o.order_date }}</td>
+        <td>{{ o.total_amount }}</td>
+    </tr>
+{% empty %}
+    <tr>
+        <td colspan="5">No orders found</td>
+    </tr>
+{% endfor %}
+                </table>
+
+            </div>
+            
+            <div class="con content5">
+                <h3> No Messages Found </h3>
+            </div>    
+            {% comment %} --------product ---------------- {% endcomment %}
+            <div class="con content6">
+                <div class="part">
+                <a class="btn1" href="upload">Add Product</a>
+                <table class="product-table">
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Category</th>
+                    <th>Image</th>
+                    <th>Action</th>
+                </tr>
+                    {% for item in product %}
+                <tr>
+                    <td>{{item.id}} </td>
+                    <td><p>{{item.name}}</p></td>
+                    <td><p>{{item.brand}}</p></td>
+                    <td><p>{{item.category}}</p></td>
+                    <td><img src="{{ item.image.url }}" alt="Image" /> </td>
+                    <td><a class="btn2" href="{% url 'updateproduct' item.id %}"> Edit </a>
+                    <a class="btn2" href="{% url 'deleteproduct' item.id %}"> Delete </a></td>
+                    
+                </tr>
+                {% endfor %}
+                </table>
+                
+                </div>    
+            </div>    
+        </main>
+    </div>
+    
+ <script>
+    const boxes = document.querySelectorAll(".box")
+    const contents = document.querySelectorAll(".con")
+
+    boxes.forEach((box, index) => {
+        box.addEventListener("click", () => {
+            
+            contents.forEach(p => {
+                p.classList.remove("col")
+        })
+            
+            boxes.forEach(b => {
+                b.classList.remove("active")
+                b.classList.remove("back")
+        })
+
+                box.classList.add("active")  
+                box.classList.add("back")
+            
+            contents[index].classList.add("col")
+
+        })
+    })
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet"  href="{% static 'css/signin.css' %}"/>  
+</head>
+
+<body>
+    <div class="container" style="background-image:url('{% static "images/clothes.jpg" %}')">
+            <h1> SignIn </h1>
+    <form method="POST"  action="{% url 'signin' %}">
+        {% csrf_token %}
+        <div>
+        <label>User Name</label><br>
+            <input type = "text" name = "username" required>
+        </div> 
+
+        <div> 
+        <label for="Password">Password</label><br>
+            <input type = "password" name = "password1" required>
+        </div>
+        
+        <button class="btn1" type="submit">Submit</button>        
+            <span>or</span>
+        
+        <a href="/signup" class="btn2" >Register</a>  
+
+    </form>
+
+    </div>
+</body>
+</html>

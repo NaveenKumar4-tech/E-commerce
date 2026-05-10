@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin:0px;
+            padding:0px;
+            box-sizing:border-box
+        }
+
+        .container{
+            min-height:100vh;
+            background:blue;
+            display:flex;
+            justify-content:center;
+            align-items:center
+        }
+
+        form{
+			width: 300px;
+            background-color: aliceblue;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            gap: 10px;
+        }
+            
+		form input{
+			padding:5px
+		}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+    <form method="POST"  enctype="multipart/form-data">
+                         {% csrf_token %}
+
+                        <input type="text" required name="name"  value={{obj.name}}>
+                        <input type="text" required name="brand" value={{obj.brand}} >
+                        <input type="text" required name="size" value={{obj.size}}> 
+                        <input type="number" required name="price" value={{obj.price}}>
+                        <img src="{{obj.image.url}}" width="50" height="50"/>
+                        <input type="file" name="image">
+                        <img src="{{obj.image1.url}}" width="50" height="50"/>
+                        <input type="file" name="image1">
+                        <img src="{{obj.image2.url}}" width="50" height="50"/>
+                        <input type="file" name="image2" >
+                        <img src="{{obj.image3.url}}" width="50" height="50"/>
+                        <input type="file" name="image3" >
+
+                        
+                    <select name="category">
+                        <option value="Men" {% if obj.category == "Men" %}selected{% endif %}>Men</option>
+                        <option value="Women" {% if obj.category == "Women" %}selected{% endif %}>Women</option>
+                    </select>
+
+                        <input type="number" name="stock" required value={{obj.stock}}>
+                        
+                    <button type="submit">Add Product</button>
+                    </form>
+        </div>
+</body>
+</html>

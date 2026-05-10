@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Home </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href= {% static 'css/home.css' %} >
+
+</head>
+
+<body>
+     <nav>
+            <img class="logo" src={% static 'images/brand.png' %} />
+            
+            <form class="search" method="post" action="{% url 'searchproduct' %}">
+                {% csrf_token %}
+                <input type="text" placeholder="Search by Products,Brands" name='search' />
+                <button type="submit"><i class="fa-solid fa-search"></i></button>
+            </form>
+            <label for="nav">
+            <i class="fa-solid fa-bars-staggered"></i>
+            </label>
+
+            <input type="checkbox" id="nav"/>
+            <div class="icons">
+            <label for="nav"><i class="fa-solid fa-xmark"></i></label>
+            <a href= "{% url 'cart_page'%}"><i class="fa-solid fa-cart-shopping"></i> <p>Cart</p></a>
+            <a href=""><i class="fa-regular fa-heart"></i> <p>Liked items</p></a>
+            <a href=""><i class="fa-solid fa-user"></i> <p>User</p></a>
+            <a href="{% url 'my_order' %}"><i class="fa-solid fa-bag-shopping"></i> <p>Order</p></i></a>
+            <a href=""><i class="fa-solid fa-right-from-bracket"></i> <p>Logout</p></a>
+        </div>
+        </nav> 
+        
+    <div class="container-fluid">
+
+            <div class="col-md-6 col-lg-9 d-grid gap-3 part" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr));width:100%;padding:110px 0px 20px">
+
+                {% for item in images %} 
+                <a href="{% url 'product_details' item.id %}" > 
+                <div class="card">
+                <img src="{{ item.image.url }}" alt="Image" /> 
+                <h2> {{ item.brand }} </h2>
+                <h2> {{ item.name }} </h2>
+                <h2> {{ item.size }}</h2>
+                <h2> &#8377 {{ item.price }} </h2>
+            </div> 
+
+            {% endfor %} 
+        </a>    
+        </div> 
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,376 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Home </title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href= {% static 'css/home1.css' %} >
+    
+</head>
+
+<body>
+        <nav>
+            <img class="logo" src={% static 'images/brand.png' %} />
+            
+           <form class="search" method="post" action="{% url 'searchproduct' %}">
+                {% csrf_token %}
+                <input type="text" name='search' placeholder="Search by Products,Brands" />
+                <button type="submit"><i class="fa-solid fa-search"></i></button>
+            </form>
+
+            <label for="nav">
+            <i class="fa-solid fa-bars-staggered"></i>
+            </label>
+
+            <input type="checkbox" id="nav"/>
+            <div class="icons">
+            <label for="nav"><i class="fa-solid fa-xmark"></i></label>
+            <a href= "{% url 'cart_page'%}"><i class="fa-solid fa-cart-shopping"></i> <p>Cart</p></a>
+            <a href=""><i class="fa-regular fa-heart"></i> <p>Liked items</p></a>
+            <a href=""><i class="fa-solid fa-user"></i> <p>User</p></a>
+            <a href="{% url 'my_order' %}"><i class="fa-solid fa-bag-shopping"></i> <p>Order</p></i></a>
+            <a href=""><i class="fa-solid fa-right-from-bracket"></i> <p>Logout</p></a>
+        </div>
+        </nav> 
+        
+    <div class="container-fluid"> 
+        
+        <div class="row">
+         <article class="col-md-12 d-flex justify-content-center" style="background-image:url('{% static "images/back.jpg" %}'); min-height:70vh;background-size:cover;margin-top:50px" >
+                <h2 class="txt">FIND CLOTHES THAT MATCHES YOUR STYLE</h2>
+        </article>
+        </div>
+
+    <div class="ani">            
+        <div class="box">
+            <img class="brand" src={% static 'images/nike.png' %}>
+             <img class="brand" src={% static 'images/gucci.webp' %}>
+             <img class="brand" src={% static 'images/puma.jpg' %}>
+             <img class="brand" src={% static 'images/adidas.webp' %}>
+             <img class="brand" src={% static 'images/H M.webp' %}>
+             <img class="brand" src={% static 'images/zara.webp' %}>
+             <img class="brand" src={% static 'images/levis.jpg' %}>
+             <img class="brand" src={% static 'images/calvin klein.webp' %}>
+             <img class="brand" src={% static 'images/rayban.webp' %}>
+            </div>
+
+             <div aria-hidden class="box">
+             <img class="brand" src={% static 'images/nike.png' %}>
+             <img class="brand" src={% static 'images/gucci.webp' %}>
+             <img class="brand" src={% static 'images/puma.jpg' %}>
+             <img class="brand" src={% static 'images/adidas.webp' %}>
+             <img class="brand" src={% static 'images/H M.webp' %}>
+             <img class="brand" src={% static 'images/zara.webp' %}>
+             <img class="brand" src={% static 'images/levis.jpg' %}>
+             <img class="brand" src={% static 'images/calvin klein.webp' %}>
+             <img class="brand" src={% static 'images/rayban.webp' %}>
+        </div>
+    </div>
+
+    {% comment %} ---------------- product section--------------  {% endcomment %}
+    <article class="home-brand"> 
+        <h2>Bestseller Categories</h2>
+        <div class="home-card">
+            
+            <a href='/men_shirt'>
+            <div class="card card1">
+                <img src={% static "images/mshirt.webp" %}/>
+                <div class="word">
+                    <h2>Men's Shirts</h2>
+                    <b>under <h3> &#8377 499</h3></b>
+                </div>
+            </div></a>
+            
+            <a href='/pants'>
+            <div class="card card2">
+                <img src={% static "images/mpant.webp" %}/>
+                <div class="word">
+                    <h2>Men's Pants</h2>
+                    <b>under <h3> &#8377 699</h3></b>
+                </div>
+            </div></a>
+            
+            <a href='/women_shirt'>
+            <div class="card card3">
+                <img src={% static "images/wshirt.webp" %}/>
+                <div class="word">
+                    <h2>Women's Shirts</h2>
+                    <b>under <h3> &#8377 499</h3></b>
+                </div>
+            </div></a>
+
+            <a href='/wpants'>
+            <div class="card card4">
+                <img src={% static "images/wpant.webp" %}/>
+                <div class="word">
+                    <h2>Women's Pants</h2>
+                    <b>under <h3> &#8377 699</h3></b>
+                </div>
+            </div></a>
+
+            <a href='/tshirt'>
+            <div class="card card5">
+                <img src={% static "images/mtshirt.jpg" %}/>
+                <div class="word">
+                    <h2>Men's Tshirts</h2>
+                    <b>under <h3> &#8377 299</h3></b>
+                </div>    
+            </div></a>
+
+            <a href='/wtshirt'>
+            <div class="card card6">
+                <img src={% static "images/wtshirt.webp" %}/>
+                <div class="word">
+                    <h2>Women's Tshirts</h2>
+                    <b>under <h3> &#8377 299</h3></b>
+                </div>
+            </div></a>
+
+            <a href='/watches'>
+            <div class="card card7">
+                <img src={% static "images/watch-2.webp" %}/>
+                <div class="word">
+                    <h2>Watches</h2>
+                    <b>under <h3> &#8377 499</h3></b>
+                </div>
+            </div></a>
+
+            <a href="perfume">
+            <div class="card card8">
+                <img src={% static "images/perfume.webp" %}/>
+                <div class="word">
+                    <h2>Perfumes</h2>
+                    <b>under <h3> &#8377 199</h3></b>
+                </div>
+            </div></a>
+
+
+            <a href="/kurti"><div class="card card9">
+                <img src={% static "images/kurti.jpg" %}/>
+                <div class="word">
+                    <h2>Women's Kurti</h2>
+                    <b>under <h3> &#8377 299</h3></b>
+                </div>
+            </div></a>
+
+            <a href="glass"><div class="card card10">
+                <img src={% static "images/glass.jpg" %}/>
+                <div class="word">
+                    <h2>Sunglasses</h2>
+                    <b>under <h3> &#8377 199</h3></b>
+                </div>
+            </div></a>         
+            
+            <a href="hoodie"><div class="card card11">
+                <img src={% static 'images/hoodie.jpg' %}/>
+                <div class="word">
+                    <h2>Hoodies</h2>
+                    <b>under <h3> &#8377 499</h3></b>
+                </div>
+            </div></a>       
+
+            <a href="shoe"><div class="card card12">
+                <img src={% static "images/shoe1.webp" %}/>
+                <div class="word">
+                    <h2>Shoes</h2>
+                    <b>under <h3> &#8377 399</h3></b>
+                </div>
+            </div> </a>       
+        </div>
+    </article>
+
+    {% comment %} --------fashion box------------------- {% endcomment %}
+    <section>
+        <div class="fashion">
+        <div class="left">
+             <img class="left-img" src={% static 'images/hoodie.jpg' %}>
+             <h1> Elevate your Style </h1>
+        </div>
+        <div class="right">
+            <div class="fashion-box">
+                <div>
+                    <img class="fashion-img" src={% static 'images/casual.jpg' %}/>
+                    <h4>Casual wear</h4> 
+                </div>
+            </div>
+
+            <div class="fashion-box">
+                <div>
+                    <img class="fashion-img" src={% static 'images/party.webp' %}/>
+                <h4>Party wear</h4> 
+                </div>
+            </div>
+
+            <div class="fashion-box">
+                <div>
+                <img class="fashion-img" src={% static 'images/ethnic.webp' %}/>
+                    <h4> Ethnic wear </h4>
+            </div>
+            </div>
+
+            <div class="fashion-box">
+                <div>
+                 <img class="fashion-img" src={% static 'images/sports.jpg' %}/>
+                <h4>Sports wear</h4> 
+                </div>
+            </div>
+        </div>
+    </section>
+
+  {% comment %} -----------featured brands  ----------------  {% endcomment %}
+    <main class="featured-brands">
+        <h3>Featured Brands</h3>
+        <div class="brand-boxes">
+            <a href=""><div class="brand-box">
+                <img class="brand-image" src={% static "images/whiteshirt.webp"%}/>
+                <h2> Levis </h2>
+                <p>Min 50% Off</p>
+            </div></a>
+
+            <a href=""><div class="brand-box">
+                <img class="brand-image" src={% static "images/nikehoodie.webp"%}/>
+                <h2> Nike </h2>
+                <p>Min 60% Off</p>
+            </div></a>
+
+            <a href=""><div class="brand-box">
+                <img class="brand-image" src={% static "images/bag.webp"%}/>
+                <h2> Gucci </h2>
+                <p>Min 40% Off</p>
+            </div></a>
+
+            <a href=""><div class="brand-box">
+                <img class="brand-image" src={% static "images/hm.webp"%}/>
+                <h2> H & M </h2>
+                <p>Min 50% Off</p>
+            </div></a>
+
+            <a href=""><div class="brand-box">
+                <img class="brand-image" src={% static "images/adidas_brand.jpeg"%}/>
+                <h2> Adidas </h2>
+                <p>Min 50% Off</p>
+            </div></a>
+
+            <a href=""><div class="brand-box">
+                <img class="brand-image" src={% static "images/zarac.webp"%}/>
+                <h2> Zara </h2>
+                <p>Min 70% Off</p>
+            </div></a>
+
+            <a href=""><div class="brand-box">    
+                <img class="brand-image" src={% static "images/glasses.jpg"%}/>
+                <h2> Rayban </h2>
+                <p>Min 50% Off</p>
+            </div></a>
+        </div>
+    </main>
+
+
+    {% comment %} ------------clothes part------------ {% endcomment %}
+
+    <article class="clothes">
+         <div class="carousel">
+
+        <div class="slider">
+            <div class="slide slide1">
+                <img  src={% static "images/zara-off.webp"%}/>
+            </div>
+
+            <div class="slide slide2">
+                <img  src={% static "images/sun.jpg"%}/>
+            </div>
+
+            <div class="slide slide3">
+                <img  src={% static "images/levis.webp"%}/>
+
+            </div>
+
+            <div class="slide slide4">
+                <img  src={% static "images/adi.jpg"%}/>
+            </div>
+
+            <div class="slide slide5">
+                <img  src={% static "images/black.webp"%}/>
+            </div>
+            
+        </div>
+    </div>   
+   
+</article>
+</div>
+
+<footer>
+    <div>
+        <p>We have clothes that suits your style and
+            which you're proud to wear. From women to men. </p>
+    </div>
+
+    <div>
+        <h3> Contact</h3>
+        <ul>
+            <li>About</li>
+            <li>Features</li>
+            <li>Works</li>
+            <li>Career</li>
+        </ul>
+    </div>
+
+    <div>
+        <h3> Help</h3>
+        <ul>
+            <li>Customer Support</li>
+            <li>Delivery Details</li>
+            <li>Terms & Conditions</li>
+            <li>Privacy Policy</li>
+            
+        </ul>
+    </div>
+
+    <div>
+        <h3> FAQ</h3>
+        <ul>
+            <li>Account</li>
+           <li> Manage Deliveries</li>
+            <li>Orders</li>
+            <li>Payments</li>
+        </ul>
+    </div>
+    
+    <div>
+        <h3> Resources</h3>
+        <ul>
+            <li>Free eBooks</li>
+           <li> Development Tutorial</li>
+            <li>How to - Blog</li>
+            <li>Youtube Playlist</li>
+        </ul>
+    </div>
+</footer>
+ <script>
+
+        let slider=document.querySelector(".slider")
+        let index = 0
+        let total = 5
+
+        function moveSlider(){
+            //console.log('next')
+            index++
+            if(index>=total){
+                index = 0
+            }
+
+            slider.style.transform = "translateX(-"+index*100 + "%)"}
+
+        setInterval(moveSlider,3000)
+
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+</html>

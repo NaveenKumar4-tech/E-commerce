@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Betania+Patmos+In&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+/* -=---------------nav bar------------------ */
+nav{
+    background-color: dodgerblue;
+    width:100%;
+    padding:0px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    position: fixed;
+    z-index: 999;
+}
+
+.search{
+    width:60%;
+    /* height:50px; */
+    position: relative;
+}
+
+.icons{
+    font-size: 20px;
+    display: flex;
+    gap:20px;
+    /* color: black; */
+
+}
+
+.icons p{
+    display: none;
+}
+
+a{
+    text-decoration: none;
+    color: black;
+}
+
+
+.search button{
+    position: absolute;
+    right:20px;
+    top:10px;
+    font-size: 25px;
+    outline: none;
+    border: none;
+    background: transparent;
+    cursor:pointer;
+}
+
+.search input{
+    width:100%;
+    padding:10px 50px 10px 10px;
+    border-radius: 20px;
+    border: 2px solid black;
+    outline: none;
+    font-size: 20px;
+
+}
+nav a:hover{
+    color:white
+}
+.subnav{
+    margin:10px
+}
+
+#nav:checked~.icons{
+    right:0%
+}
+#nav{
+    display: none;
+}
+
+.fa-bars-staggered{
+    display: none;
+}
+
+.fa-xmark{
+    display: none;
+}
+
+.logo{
+    width:100px;
+    height:100px
+}
+
+h2{
+    background-color: rgb(218,218,218);
+    padding:110px 0 0 20px;
+
+}
+/* -----------------container --------------------- */
+.container{
+    min-height: 100vh;
+    background-color:rgb(218,218,218);
+    margin-bottom: 70px;
+}
+
+.part{
+    display: flex;
+    flex-wrap: wrap;
+    gap:20px;
+    padding: 20px
+
+}
+
+img{
+    height: 300px;
+    width:300px;
+}
+
+.image-show{
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+}
+
+.order{
+    padding: 10px;
+    background-color: orangered;
+    border-radius: 10px;
+    border:none;
+    outline:none;
+    color:white
+}
+
+
+.final-button{
+    height:70px;
+    width:100%;
+    background-color: turquoise;
+    position: fixed;
+    bottom: 0;
+    padding:20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+a{
+    text-decoration:none;
+}
+
+/* --------------responsive ------------------------ */
+
+
+@media screen and (max-width:650px){
+    .logo{
+        height:80px;
+        width:80px
+    }
+
+    h2{
+        padding:80px 0 0 20px;
+    }
+}
+
+
+@media screen and (max-width:550px) {
+   .icons{
+        min-height: 100vh;
+        width: 60%;
+        position: absolute;
+        background-color: #23619d;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        top: 0px;
+        right: -60%;
+        /* color: white; */
+        transition: all 1s;
+        padding: 20px;
+    }
+    .icons a{
+        color:white;
+        display: flex;
+        gap:20px;
+        align-items: center;
+    }
+    
+    .icons p{
+        display: block;;
+        margin:0
+    }
+       
+.fa-bars-staggered{
+    display: block;
+}
+
+.fa-xmark{
+    display: block;
+    top: 20px;
+        position: absolute;
+        right: 20px;
+}
+}
+
+@media screen and (max-width:450px) {
+    
+    .logo{
+        height:60px;
+        width:60px;
+    }
+     .search input{
+        font-size: 12px;    
+    }
+   
+    .search button{
+        font-size: 18px;
+        right:10px
+    }
+    
+    img{
+        height:280px;
+        width: 280px;
+
+    }
+}

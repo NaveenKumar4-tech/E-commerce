@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>order</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="{% static 'css/order.css' %}" rel="stylesheet" />
+</head>
+
+<body>
+    <nav>
+            <img class="logo" src={% static 'images/brand.png' %} />
+            
+           <form class="search" method="post" action="{% url 'searchproduct' %}">
+                {% csrf_token %}
+                <input type="text" name='search' placeholder="Search by Products,Brands" />
+                <button type="submit"><i class="fa-solid fa-search"></i></button>
+            </form>
+
+            <label for="nav">
+            <i class="fa-solid fa-bars-staggered"></i>
+            </label>
+
+            <input type="checkbox" id="nav"/>
+            <div class="icons">
+            <label for="nav"><i class="fa-solid fa-xmark"></i></label>
+            <a href= "{% url 'cart_page'%}"><i class="fa-solid fa-cart-shopping"></i> <p>Cart</p></a>
+            <a href=""><i class="fa-regular fa-heart"></i> <p>Liked items</p></a>
+            <a href=""><i class="fa-solid fa-user"></i> <p>User</p></a>
+            <a href="{% url 'my_order' %}"><i class="fa-solid fa-bag-shopping"></i> <p>Order</p></i></a>
+            <a href=""><i class="fa-solid fa-right-from-bracket"></i> <p>Logout</p></a>
+        </div>
+        </nav> 
+
+<div class="container">
+
+    {% for order in order %}
+    <div class="box">
+        <div class="items">  <!-- wrapper for all products -->
+
+            {% for item in order.orderitem_set.all %}
+            <div class="product">   <!-- each product -->
+                <img src="{{ item.product.image.url }}" />
+                <p>{{ item.product.name }}</p>
+            </div>
+            
+            {% endfor %}
+
+        </div>
+
+    </div>
+    {% empty %}
+        <h2>No orders found</h2>
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

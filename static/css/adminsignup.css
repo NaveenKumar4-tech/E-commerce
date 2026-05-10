@@ -1,0 +1,50 @@
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+.container{
+    min-height:100vh;
+    background-color: cadetblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+form{
+    min-width: 280px;
+    background-color: white;
+	border-radius:5px;
+	padding: 20px;
+}
+
+	/*-- span for border-bottom in "login"---*/
+	span{
+        border-bottom:4px solid indigo
+    }
+
+		/*--input box---*/
+	
+	input{
+        width:100%;
+		padding:10px;
+		border:none;
+		outline: none;
+		border-bottom:2px solid indigo;
+		margin-top:20px
+	}
+
+		/*--continue button--*/ 
+    .b1{
+		background-color:indigo;
+		color:white;
+		width:100%;
+		padding:10px;
+		box-sizing:border-box;
+		border-radius:5px;
+		border:none;
+		margin-top:30px
+	}
+
+	

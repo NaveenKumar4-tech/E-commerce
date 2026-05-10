@@ -1,0 +1,204 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container{
+    min-height: 100vh;
+    background-color: tomato;
+    display: flex;
+}
+
+/* ------------------- sidebar --------------------- */
+
+.sidebar{
+    min-width: 25%;
+    background-color:rgb(234, 234, 234);
+    position: relative;
+}
+
+.box{
+    height:50px;
+    background-color:white;
+    margin:10px 0px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.back{
+    background-color: lightblue;
+}
+
+.bar{
+    height: 50px;
+    background-color: steelblue;
+    width: 10px;
+    position: absolute;
+    left: 0px;
+    opacity: 0;
+}
+
+.active .bar{
+    opacity:1
+}
+
+.logout{
+    padding: 10px 20px;
+    background-color:rgb(33, 74, 150);
+    border-radius: 10px;
+    color:white;
+    cursor: pointer;
+}
+
+.logout:hover{
+    background-color: rgb(108, 147, 219);
+}
+
+/* -------------------main contents ---------------------- */
+
+.content{
+    min-width:75%;
+    background-color: slateblue;
+    /* position: relative; */
+}
+
+.con{
+    min-width:75%;
+    height: 100%;
+    position: absolute;
+    overflow: auto;
+}
+
+.content1{
+    padding: 10px;
+    background-color: yellowgreen;
+}
+
+.content2{
+    background-color:lightseagreen;
+    display: none;
+}
+/* -------content3 is removed */
+
+.content4{
+    background-color: floralwhite;
+    display: none;
+    overflow: auto;
+    padding: 10px;
+}
+
+.content5{
+    background-color: darkslateblue;
+    display: none;
+}
+
+.content6{
+    background-color:darkcyan;
+    display: none;
+    padding: 10px;
+
+}
+.col{
+    display: block;
+}
+
+/* -------------dashboard -----------------*/
+
+.dash-box{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, auto));
+    gap: 20px;    
+}
+
+.dash{
+    min-height:100px;
+    background-color: whitesmoke;
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+}
+.title{
+    text-align: center;
+    margin:10px 0
+}
+
+.dash h1{
+    margin: 10px;
+}
+
+/* --------------customer ---------------- */
+ul{
+    list-style-type: "";
+}
+
+li{
+    margin:10px
+}
+
+/* --------------- order table  --------------- */
+.order-table,.order-table tr{
+    width:100%;
+    border:2px solid black;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.order-table th,.order-table td{
+    border:2px solid black;
+    padding: 10px
+}
+
+.content4 h3{
+    margin:10px;
+    text-align: center;
+}
+
+.part{
+    display: flex;
+    gap:20px;
+    flex-direction: column;   
+    align-items: center;
+    gap:20px
+}
+
+/* ------------------product ------------------- */
+.product-table,.product-table tr{
+    width:100%;
+    border:2px solid black;
+    border-collapse: collapse;
+    text-align: center;
+    padding: 10px;
+
+}
+
+.product-table img{
+    height:100px;
+    width: 100px;
+}
+
+.product-table td,.product-table th{
+    border:2px solid black;
+    padding: 10px
+}
+
+.btn1{
+    padding:10px;
+    background-color: dodgerblue;
+    border-radius: 10px;
+    text-decoration: none;
+    color:white;
+}
+
+.btn2{
+    padding:10px;
+    background-color: orangered;
+    border-radius: 10px;
+    text-decoration: none;
+    color:white;
+    margin: 5px;
+}
+
